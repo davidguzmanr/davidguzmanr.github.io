@@ -33,3 +33,386 @@
   -webkit-mask: $scholar-logo no-repeat center / contain;
   mask: $scholar-logo no-repeat center / contain;
 }
+
+// Photography page: justified gallery and lightbox
+// --------------------------------------------------------------------------------------
+// Markup and data live in `photography/README.md`. Photos are packed into rows at build
+// time (Liquid). Inside a row each item carries `--ratio` (width / height) and grows in
+// proportion to it, so every photo in a row shares one height and the row fills the
+// content column edge to edge at any viewport width, with no JavaScript and no cropping.
+// Below 42em the rows collapse into a single column.
+
+.photo-gallery {
+  --gap: 0.5rem;
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+  margin: 2rem 0 3rem;
+}
+
+.photo-gallery__row {
+  display: flex;
+  align-items: stretch;
+  gap: var(--gap);
+}
+
+.photo-gallery__item {
+  position: relative;
+  display: block;
+  flex: var(--ratio) 1 0px;
+  min-width: 0;
+  aspect-ratio: var(--ratio);
+  overflow: hidden;
+  border-radius: 3px;
+  background: #e8e8e8;
+  color: inherit;
+  text-decoration: none;
+  cursor: zoom-in;
+
+  // No hover zoom on purpose: scaling inside the clipped box trims the photo's edges,
+  // which shows on tightly framed shots. Hover feedback is the caption overlay below.
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    object-fit: cover;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--accent-color, #4fb1ba);
+    outline-offset: 2px;
+  }
+}
+
+// A short final row keeps its photos at the height of a full row instead of stretching
+// them across the whole width. `--target` (the ratio sum of a full row) is set inline on
+// the gallery by the page; the rem value is a fallback for browsers without `cqw`.
+.photo-gallery__row--short {
+  justify-content: flex-start;
+
+  .photo-gallery__item {
+    flex-grow: 0;
+    flex-basis: calc(var(--ratio) * 15rem);
+    flex-basis: calc(var(--ratio) * 100cqw / var(--target));
+  }
+}
+
+// Caption revealed on hover / keyboard focus.
+.photo-gallery__caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 2.5rem 0.8rem 0.65rem;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0));
+  color: #fff;
+  font-size: 0.8rem;
+  line-height: 1.35;
+  opacity: 0;
+  transform: translateY(0.4rem);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  pointer-events: none;
+}
+
+.photo-gallery__title {
+  font-weight: var(--font-weight-bold, 700);
+}
+
+.photo-gallery__location {
+  opacity: 0.8;
+  font-size: 0.9em;
+}
+
+.photo-gallery__item:hover .photo-gallery__caption,
+.photo-gallery__item:focus-visible .photo-gallery__caption {
+  opacity: 1;
+  transform: none;
+}
+
+// Muted hint under the intro paragraph (hidden on small screens, where there is no click).
+.photo-gallery__meta {
+  margin-top: -0.5rem;
+  font-size: 0.85rem;
+  color: #767676;
+}
+
+@media screen and (max-width: 42em) {
+  .photo-gallery__meta {
+    display: none;
+  }
+
+  .photo-gallery__row {
+    flex-direction: column;
+  }
+
+  .photo-gallery__item,
+  .photo-gallery__row--short .photo-gallery__item {
+    flex: 0 0 auto;
+    width: 100%;
+  }
+}
+
+// No hover on touch screens: captions are shown in the lightbox instead.
+@media (hover: none) {
+  .photo-gallery__caption {
+    display: none;
+  }
+}
+
+// Lightbox: a native <dialog> opened with showModal(), so Escape, focus trapping and
+// stacking above the navbar come for free. The element itself is the full-viewport dark
+// layer (not ::backdrop, so it can be faded reliably); `.is-open` is added by the page
+// script one frame after opening and removed at the start of the close animation. The
+// photo itself is moved by the script with the Web Animations API: it zooms out of the
+// clicked thumbnail and back into it on close.
+.photo-lightbox {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background-color: rgba(8, 10, 12, 0);
+  color: #fff;
+  touch-action: pinch-zoom; // no single-finger panning of the page behind; swipes stay pointer events
+  transition: background-color 0.3s ease;
+
+  &.is-open {
+    background-color: rgba(8, 10, 12, 0.94);
+  }
+
+  // Hydejack's normalize sets `dialog { display: block }`, which would show the closed
+  // dialog's buttons on the page; restore the browser default.
+  &:not([open]) {
+    display: none;
+  }
+
+  &[open] {
+    display: grid;
+    place-items: center;
+  }
+
+  &::backdrop {
+    background: transparent;
+  }
+}
+
+// `html.photo-lightbox-open` is toggled by the page script while the dialog is open.
+// It deliberately does not set `overflow: hidden`: removing the scrollbar widens the
+// viewport and shifts Hydejack's sidebar and content, which are positioned relative to it.
+// Scrolling is blocked by the script instead (wheel, touch and keyboard).
+
+.photo-lightbox__figure {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 4rem 4.5rem 3rem;
+}
+
+.photo-lightbox__img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: calc(100vh - 9rem);
+  margin: 0;
+  object-fit: contain;
+  border-radius: 3px;
+  box-shadow: 0 12px 48px rgba(0, 0, 0, 0.6);
+  transform-origin: center center;
+
+  &.is-hidden {
+    opacity: 0;
+  }
+}
+
+// Controls, counter and caption fade in slightly after the photo starts moving, and
+// fade out first on close.
+.photo-lightbox__btn,
+.photo-lightbox__counter,
+.photo-lightbox__caption {
+  opacity: 0;
+  transition: opacity 0.18s ease;
+}
+
+.photo-lightbox.is-open {
+  .photo-lightbox__btn,
+  .photo-lightbox__counter,
+  .photo-lightbox__caption {
+    opacity: 1;
+    transition: opacity 0.3s ease 0.14s;
+  }
+
+  .photo-lightbox__btn {
+    transition: opacity 0.3s ease 0.14s, background-color 0.2s ease;
+  }
+}
+
+// Loading ring, only shown when a photo is not already in the browser cache.
+.photo-lightbox__spinner {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 2rem;
+  height: 2rem;
+  margin: -1rem 0 0 -1rem;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-top-color: #fff;
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease 0.35s;
+  animation: photo-lightbox-spin 0.8s linear infinite;
+  animation-play-state: paused;
+}
+
+.photo-lightbox.is-loading .photo-lightbox__spinner {
+  opacity: 1;
+  animation-play-state: running;
+}
+
+@keyframes photo-lightbox-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.photo-lightbox__caption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.2rem 0.7rem;
+  max-width: 100%;
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.photo-lightbox__title {
+  font-weight: var(--font-weight-bold, 700);
+  color: #fff;
+}
+
+.photo-lightbox__location {
+  &:empty {
+    display: none;
+  }
+
+  &::before {
+    content: "\00B7";
+    margin-right: 0.7rem;
+    opacity: 0.6;
+  }
+}
+
+.photo-lightbox__counter {
+  position: absolute;
+  top: 1.35rem;
+  left: 1.5rem;
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.photo-lightbox__btn {
+  position: absolute;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible {
+    background: rgba(255, 255, 255, 0.22);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--accent-color, #4fb1ba);
+    outline-offset: 2px;
+  }
+
+  svg {
+    width: 1.4rem;
+    height: 1.4rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+}
+
+.photo-lightbox__close {
+  top: 1rem;
+  right: 1rem;
+}
+
+.photo-lightbox__prev,
+.photo-lightbox__next {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.photo-lightbox__prev {
+  left: 1rem;
+}
+
+.photo-lightbox__next {
+  right: 1rem;
+}
+
+// Small screens: arrows move to the bottom corners so they never cover the photo.
+@media screen and (max-width: 42em) {
+  .photo-lightbox__figure {
+    padding: 3.5rem 0.75rem 4.5rem;
+  }
+
+  .photo-lightbox__img {
+    max-height: calc(100vh - 10rem);
+  }
+
+  .photo-lightbox__prev,
+  .photo-lightbox__next {
+    top: auto;
+    bottom: 1rem;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo-gallery__caption,
+  .photo-lightbox,
+  .photo-lightbox__btn,
+  .photo-lightbox__counter,
+  .photo-lightbox__caption,
+  .photo-lightbox.is-open .photo-lightbox__btn,
+  .photo-lightbox.is-open .photo-lightbox__counter,
+  .photo-lightbox.is-open .photo-lightbox__caption {
+    transition: none;
+  }
+}
