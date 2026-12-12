@@ -1,0 +1,204 @@
+# Papers shown on the Publications page (publications/README.md), newest first.
+#
+#   badge    short venue name shown in the coloured rectangle
+#   title    paper title
+#   authors  author list as it should read on the page ("David Guzmán" is set in bold)
+#   venue    full venue name (set in italics)
+#   note     what follows the venue: place, volume, year (optional)
+#   doi      DOI without the https://doi.org/ prefix (optional, adds the "DOI" button)
+#   arxiv    arXiv identifier (optional, adds the "arXiv" button)
+#   pdf      link to the PDF (optional, adds the "PDF" button)
+#   bibtex   BibTeX record shown by the "Bib" button (optional); keep the `|` and the
+#            indentation, the record itself is copied as is
+
+- badge: arXiv
+  title: "OpenBibleTTS: Large-Scale Speech Resources and TTS Models for Low-Resource Languages"
+  authors: "David Guzmán, Luel Hagos Beyene, Jesujoba Oluwadara Alabi, Yejin Jeon, Dietrich Klakow, and David Ifeoluwa Adelani"
+  venue: "arXiv preprint"
+  note: "2026"
+  arxiv: "2606.09553"
+  pdf: https://arxiv.org/pdf/2606.09553
+  bibtex: |
+    @misc{guzman2026openbibletts,
+      title         = {{OpenBibleTTS}: Large-Scale Speech Resources and {TTS} Models for Low-Resource Languages},
+      author        = {Guzm{\'a}n, David and Beyene, Luel Hagos and Alabi, Jesujoba Oluwadara and Jeon, Yejin and Klakow, Dietrich and Adelani, David Ifeoluwa},
+      year          = {2026},
+      eprint        = {2606.09553},
+      archivePrefix = {arXiv},
+      primaryClass  = {cs.CL},
+      url           = {https://arxiv.org/abs/2606.09553}
+    }
+
+- badge: ACL
+  title: "Findings of the AmericasNLP 2026 Shared Task on Cultural Image Captioning for Indigenous Languages"
+  authors: "Minh Duc Bui, David Guzmán, Abteen Ebrahimi, et al."
+  venue: "Proceedings of the Sixth Workshop on NLP for Indigenous Languages of the Americas (AmericasNLP)"
+  note: "2026"
+  doi: 10.18653/v1/2026.americasnlp-6.27
+  pdf: https://aclanthology.org/2026.americasnlp-6.27.pdf
+  bibtex: |
+    @inproceedings{bui-etal-2026-findings,
+        title = "Findings of the {A}mericas{NLP} 2026 Shared Task on Cultural Image Captioning for Indigenous Languages",
+        author = {Bui, Minh Duc  and
+          Guzm{\'a}n, David  and
+          Ebrahimi, Abteen  and
+          Morales, Franklin  and
+          Ag{\"u}ero-Torales, Marvin  and
+          Insfr{\'a}n, Raquel  and
+          Gonz{\'a}lez, Cecilia  and
+          Araujo, Ram{\'o}n  and
+          Cernuzzi, Luca  and
+          Noh Chi, Carlos Raul  and
+          Tec Cahun, Carlos Eduardo  and
+          Poot Cohuo, Sindi Estrella  and
+          Ben{\'i}tez Chi, Daniel Ricardo  and
+          Palomo Ar{\'e}valo, Santos Natanael  and
+          Canul Canche, Jessica Elizabeth  and
+          Poot Poot, Deysi Aracely  and
+          Dzib Dzib, Wendy Marleny  and
+          Ake Pool, Eduardo Jos{\'e}  and
+          Couoh Martin, Reynaldo Alexander  and
+          Fernandez Sabido, Silvia  and
+          Santiago Melchor, Luis Samuel  and
+          Silverio, Sotero  and
+          Pugh, Robert  and
+          V{\'a}zquez, Ra{\'u}l  and
+          Ortega, John E.  and
+          Oncevay, Arturo  and
+          Manrique, Rub{\'e}n  and
+          Chiruzzo, Luis  and
+          Coto-Solano, Rolando  and
+          Mager, Elisabeth  and
+          Rijhwani, Shruti  and
+          Adelani, David Ifeoluwa  and
+          Mager, Manuel  and
+          von der Wense, Katharina},
+        editor = "Mager, Manuel  and
+          Ebrahimi, Abteen  and
+          Bui, Minh Duc  and
+          Pugh, Robert  and
+          Oncevay, Arturo  and
+          Chiruzzo, Luis  and
+          Solano, Rolando Coto  and
+          Rijhwani, Shruti  and
+          von der Wense, Katharina",
+        booktitle = "Proceedings of the Sixth Workshop on {NLP} for Indigenous Languages of the {A}mericas ({A}mericas{NLP})",
+        month = jul,
+        year = "2026",
+        address = "San Diego, California, USA",
+        publisher = "Association for Computational Linguistics",
+        url = "https://aclanthology.org/2026.americasnlp-6.27/",
+        doi = "10.18653/v1/2026.americasnlp-6.27",
+        pages = "279--295",
+        ISBN = "979-8-89176-415-6"
+    }
+
+- badge: EACL
+  title: "MERLIN: Multi-Stage Curriculum Alignment for Multilingual Encoder-LLM Integration in Cross-Lingual Reasoning"
+  authors: "Kosei Uemura, David Guzmán, Quang Phuoc Nguyen, Jesujoba Oluwadara Alabi, En-Shiun Annie Lee, and David Ifeoluwa Adelani"
+  venue: "Proceedings of the 19th Conference of the European Chapter of the Association for Computational Linguistics (Volume 1: Long Papers)"
+  note: "2026"
+  doi: 10.18653/v1/2026.eacl-long.277
+  pdf: https://aclanthology.org/2026.eacl-long.277.pdf
+  bibtex: |
+    @inproceedings{uemura-etal-2026-merlin,
+        title = "{MERLIN}: Multi-Stage Curriculum Alignment for Multilingual Encoder-{LLM} Integration in Cross-Lingual Reasoning",
+        author = "Uemura, Kosei  and
+          Guzm{\'a}n, David  and
+          Nguyen, Quang Phuoc  and
+          Alabi, Jesujoba Oluwadara  and
+          Lee, En-Shiun Annie  and
+          Adelani, David Ifeoluwa",
+        editor = "Demberg, Vera  and
+          Inui, Kentaro  and
+          Marquez, Llu{\'i}s",
+        booktitle = "Proceedings of the 19th Conference of the {E}uropean Chapter of the {A}ssociation for {C}omputational {L}inguistics (Volume 1: Long Papers)",
+        month = mar,
+        year = "2026",
+        address = "Rabat, Morocco",
+        publisher = "Association for Computational Linguistics",
+        url = "https://aclanthology.org/2026.eacl-long.277/",
+        doi = "10.18653/v1/2026.eacl-long.277",
+        pages = "5909--5924",
+        ISBN = "979-8-89176-380-7"
+    }
+
+- badge: NAACL
+  title: "AlignFreeze: Navigating the Impact of Realignment on the Layers of Multilingual Models Across Diverse Languages"
+  authors: "Steve Bakos, Félix Gaschi, David Guzmán, Riddhi More, Kelly Chutong Li, and En-Shiun Annie Lee"
+  venue: "Proceedings of the 2025 Conference of the Nations of the Americas Chapter of the Association for Computational Linguistics: Human Language Technologies (Volume 2: Short Papers)"
+  note: "Albuquerque, New Mexico, April 2025"
+  doi: 10.18653/v1/2025.naacl-short.48
+  pdf: https://aclanthology.org/2025.naacl-short.48.pdf
+  bibtex: |
+    @inproceedings{bakos-etal-2025-alignfreeze,
+        title = "{A}lign{F}reeze: Navigating the Impact of Realignment on the Layers of Multilingual Models Across Diverse Languages",
+        author = "Bakos, Steve  and
+          Guzm{\'a}n, David  and
+          More, Riddhi  and
+          Li, Kelly Chutong  and
+          Gaschi, F{\'e}lix  and
+          Lee, En-Shiun Annie",
+        editor = "Chiruzzo, Luis  and
+          Ritter, Alan  and
+          Wang, Lu",
+        booktitle = "Proceedings of the 2025 Conference of the Nations of the {A}mericas Chapter of the {A}ssociation for {C}omputational {L}inguistics: Human Language Technologies (Volume 2: Short Papers)",
+        month = apr,
+        year = "2025",
+        address = "Albuquerque, New Mexico",
+        publisher = "Association for Computational Linguistics",
+        url = "https://aclanthology.org/2025.naacl-short.48/",
+        doi = "10.18653/v1/2025.naacl-short.48",
+        pages = "562--586",
+        ISBN = "979-8-89176-190-2"
+    }
+
+- badge: "Computer Speech & Language"
+  title: "Speech Generation for Indigenous Language Education"
+  authors: "Aidan Pine, Erica Cooper, David Guzmán, Eric Joanis, Anna Kazantseva, Ross Krekoski, Roland Kuhn, Samuel Larkin, Patrick Littell, Delaney Lothian, Akwiratékha’ Martin, Korin Richmond, Marc Tessier, Cassia Valentini-Botinhao, Dan Wells, and Junichi Yamagishi"
+  venue: "Computer Speech & Language"
+  note: "vol. 90 (pages 101723), 2025"
+  doi: 10.1016/j.csl.2024.101723
+  bibtex: |
+    @article{pine-etal-2025-speech,
+      title     = {Speech Generation for Indigenous Language Education},
+      author    = {Pine, Aidan and Cooper, Erica and Guzm{\'a}n, David and Joanis, Eric and Kazantseva, Anna and Krekoski, Ross and Kuhn, Roland and Larkin, Samuel and Littell, Patrick and Lothian, Delaney and Martin, Akwirat{\'e}kha' and Richmond, Korin and Tessier, Marc and Valentini-Botinhao, Cassia and Wells, Dan and Yamagishi, Junichi},
+      journal   = {Computer Speech \& Language},
+      volume    = {90},
+      pages     = {101723},
+      year      = {2025},
+      month     = mar,
+      publisher = {Elsevier},
+      issn      = {0885-2308},
+      doi       = {10.1016/j.csl.2024.101723},
+      url       = {https://doi.org/10.1016/j.csl.2024.101723}
+    }
+
+- badge: NAACL
+  title: "Unlocking Parameter-Efficient Fine-Tuning for Low-Resource Language Translation"
+  authors: "Tong Su, Xin Peng, Sarubi Thillainathan, David Guzmán, Surangika Ranathunga, and En-Shiun Annie Lee"
+  venue: "Findings of the Association for Computational Linguistics: NAACL 2024"
+  note: "Mexico City, Mexico, June 2024"
+  doi: 10.18653/v1/2024.findings-naacl.263
+  pdf: https://aclanthology.org/2024.findings-naacl.263.pdf
+  bibtex: |
+    @inproceedings{su-etal-2024-unlocking,
+        title = "Unlocking Parameter-Efficient Fine-Tuning for Low-Resource Language Translation",
+        author = "Su, Tong  and
+          Peng, Xin  and
+          Thillainathan, Sarubi  and
+          Guzm{\'a}n, David  and
+          Ranathunga, Surangika  and
+          Lee, En-Shiun",
+        editor = "Duh, Kevin  and
+          Gomez, Helena  and
+          Bethard, Steven",
+        booktitle = "Findings of the {A}ssociation for {C}omputational {L}inguistics: {NAACL} 2024",
+        month = jun,
+        year = "2024",
+        address = "Mexico City, Mexico",
+        publisher = "Association for Computational Linguistics",
+        url = "https://aclanthology.org/2024.findings-naacl.263/",
+        doi = "10.18653/v1/2024.findings-naacl.263",
+        pages = "4217--4225"
+    }

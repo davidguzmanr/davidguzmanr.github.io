@@ -34,6 +34,171 @@
   mask: $scholar-logo no-repeat center / contain;
 }
 
+// Publications page: venue badge, link buttons and BibTeX panel
+// --------------------------------------------------------------------------------------
+// Markup lives in `publications/README.md`, the papers in `_data/publications.yml`.
+// Each paper is a two-column grid: the venue badge on the left, the reference and its
+// buttons on the right. Below 42em the badge moves above the reference.
+
+.pub-list {
+  margin: 2rem 0 3rem;
+  padding: 0;
+  list-style: none;
+}
+
+.pub {
+  display: grid;
+  grid-template-columns: 8.5rem minmax(0, 1fr);
+  column-gap: 1.25rem;
+  margin: 0 0 2rem;
+  line-height: 1.5;
+}
+
+// White text on the accent colour itself is too faint to read, so the badge uses a
+// darker shade of it (the plain colour is the fallback for browsers without color-mix).
+.pub__badge {
+  display: block;
+  margin-top: 0.2rem;
+  padding: 0.2rem 0.5rem;
+  border-radius: 3px;
+  background-color: #377c82;
+  background-color: color-mix(in srgb, var(--accent-color, #4fb1ba) 70%, #000);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: var(--font-weight-bold, 700);
+  line-height: 1.5;
+  text-align: center;
+  text-wrap: balance; // long venue names break into lines of similar length
+}
+
+.pub__title {
+  font-weight: var(--font-weight-bold, 700);
+}
+
+.pub__authors,
+.pub__where {
+  font-size: 0.9rem;
+}
+
+.pub__where {
+  color: var(--gray-text, #666);
+}
+
+.pub__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.6rem;
+}
+
+// Two classes on purpose: Hydejack styles every content link through `hy-push-state a`,
+// which would otherwise put its underline back.
+.pub__links .pub__btn {
+  display: inline-block;
+  margin: 0;
+  padding: 0.1rem 0.75rem;
+  border: 1px solid var(--body-color, #333);
+  border-radius: 3px;
+  background: transparent;
+  color: var(--body-color, #333);
+  font-family: inherit;
+  font-size: 0.75rem;
+  font-weight: var(--font-weight, 400);
+  line-height: 1.6;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+
+  &:hover,
+  &[aria-expanded="true"] {
+    border-color: var(--accent-color, #4fb1ba);
+    color: var(--accent-color, #4fb1ba);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--accent-color, #4fb1ba);
+    outline-offset: 2px;
+  }
+}
+
+// BibTeX record, shown by the "Bib" button (the page script toggles `hidden`).
+// The panel is one grey box: a header bar with the "Copy" button, then the record. The
+// button lives in the bar, not on top of the record, so it never covers the record's
+// text or its scroll bars.
+.pub__bib {
+  margin-top: 0.75rem;
+  border-radius: 0.25rem;
+  background-color: var(--gray-bg, rgba(0, 0, 0, 0.025));
+  overflow: hidden;
+
+  &[hidden] {
+    display: none;
+  }
+
+  // Hydejack pulls code blocks 1rem outside the text column and centres whatever is
+  // inside a <figure>; keep this one inside the panel and left-aligned.
+  figure,
+  pre {
+    margin: 0;
+    text-align: left;
+  }
+
+  // The panel already paints the grey background and the rounded corners.
+  pre {
+    max-height: 22rem;
+    overflow: auto;
+    border-radius: 0;
+    background-color: transparent;
+    font-size: 0.75rem;
+  }
+}
+
+.pub__bib-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.35rem 0.5rem 0.35rem 1rem;
+  border-bottom: 1px solid var(--border-color, #ebebeb);
+  color: var(--gray, #777);
+  font-size: 0.7rem;
+}
+
+.pub__copy {
+  margin: 0;
+  padding: 0.1rem 0.6rem;
+  border: 1px solid var(--border-color, #ebebeb);
+  border-radius: 3px;
+  background: var(--body-bg, #fff);
+  color: var(--gray-text, #666);
+  font-family: inherit;
+  font-size: inherit;
+  line-height: 1.6;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease;
+
+  &:hover {
+    border-color: var(--accent-color, #4fb1ba);
+    color: var(--accent-color, #4fb1ba);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--accent-color, #4fb1ba);
+    outline-offset: 2px;
+  }
+}
+
+@media screen and (max-width: 42em) {
+  .pub {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0.4rem;
+  }
+
+  .pub__badge {
+    display: inline-block;
+    margin-top: 0;
+  }
+}
+
 // Photography page: justified gallery and lightbox
 // --------------------------------------------------------------------------------------
 // Markup and data live in `photography/README.md`. Photos are packed into rows at build
