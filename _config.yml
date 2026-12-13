@@ -89,7 +89,10 @@ remote_theme: hydecorp/hydejack@v9
 # ----------------------------------------------------------------------------------------
  
 # Sidebar image and theme color of the site.
-accent_image:          /assets/img/sidebar-bg.jpg
+# The image is a drawn background (layered teal waves), not a photo. The two colours are
+# the Hydejack defaults, which match it. Hydejack's own default image, for switching back:
+# /assets/img/sidebar-bg.jpg
+accent_image:          /assets/img/sidebar-teal-waves.jpg
 accent_color:          rgb(79,177,186)
 
 # This is used for the `theme-color` meta tag,
